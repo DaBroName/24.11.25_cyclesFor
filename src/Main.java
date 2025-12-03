@@ -27,8 +27,10 @@ public class Main {
         System.out.println("Задача 5");
         // Напишите программу, которая выводит в консоль все високосные года, начиная с 1904 года до 2096.
         // В консоль результат должен выводиться в формате: «… год является високосным».
-        for (int g = 1904; g <= 2096; g = g + 4) {
-            System.out.println(g);
+        for (int year = 1904; year <= 2096; year = year + 4) {
+            if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+                System.out.println(year);
+            }
         }
 
         System.out.println("Задача 6");
@@ -58,8 +60,12 @@ public class Main {
         // а в банк под проценты — 12% годовых. Выведите сумму накоплений за каждый месяц в консоль в формате:
         // «Месяц …, сумма накоплений равна … рублей».
         // 12% годовых — 1% от суммы каждый месяц.
+        double startMoney = 29000;
+        double totalMoney = 0;
         for (int b = 1; b <= 12 ; b++) {
-            System.out.println("Месяц " + b + ", сумма накоплений равна " + (int) ((b * 29000) * 1.01) + " рублей");
+            totalMoney = totalMoney + startMoney;
+            totalMoney = totalMoney + totalMoney * 0.01;
+            System.out.println("Месяц " + b + ", сумма накоплений равна " + totalMoney + " рублей");
         }
 
         System.out.println("Задача 10");
